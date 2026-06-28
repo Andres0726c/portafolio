@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Octavio Andrés Cifuentes Dorado — Frontend Developer</title>
+<style>
+  :root{
+    --ink:#15202b;
+    --ink-soft:#445566;
+    --paper:#f7f8fa;
+    --card:#ffffff;
+    --line:#e2e7ec;
+    --accent:#1f4e79;
+    --accent-soft:#e8f0f7;
+    --radius:14px;
+    --maxw:980px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* HERO */
+  header.hero{
+    background:linear-gradient(160deg,#1f4e79 0%,#2d6299 100%);
+    color:#fff;
+    padding:64px 0 56px;
+  }
+  .hero .wrap{display:flex;flex-direction:column;gap:14px}
+  .eyebrow{
+    font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+    color:#bdd5ea;font-weight:600;
+  }
+  .hero h1{font-size:2.4rem;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+  .hero .role{font-size:1.15rem;color:#dce8f3;font-weight:500}
+  .hero p.lead{max-width:680px;color:#e8f0f7;font-size:1.02rem;margin-top:6px}
+  .hero .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .hero .contact a{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);
+    padding:9px 15px;border-radius:999px;font-size:.92rem;font-weight:500;
+    transition:background .2s,transform .2s;
+  }
+  .hero .contact a:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+
+  /* SECTIONS */
+  section{padding:54px 0}
+  .section-head{margin-bottom:30px}
+  .section-head h2{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+  .section-head .bar{width:46px;height:3px;background:var(--accent);border-radius:3px;margin-top:10px}
+
+  /* ABOUT */
+  .about p{max-width:760px;color:var(--ink-soft);font-size:1.04rem}
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .skills span{
+    background:var(--accent-soft);color:var(--accent);
+    font-size:.84rem;font-weight:600;padding:6px 13px;border-radius:999px;
+  }
+
+  /* PROJECTS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;display:flex;flex-direction:column;gap:12px;
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,78,121,.10);border-color:#c9d8e6}
+  .card .tag{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .card h3{font-size:1.22rem;font-weight:700}
+  .card p{color:var(--ink-soft);font-size:.96rem;flex:1}
+  .card .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .card .stack span{font-size:.76rem;color:#5a6b7a;background:#f0f3f6;padding:4px 9px;border-radius:7px;font-weight:500}
+  .card .links{display:flex;gap:10px;margin-top:8px}
+  .card .links a{
+    flex:1;text-align:center;font-size:.88rem;font-weight:600;padding:9px 12px;border-radius:9px;
+    transition:opacity .2s,transform .2s;
+  }
+  .btn-primary{background:var(--accent);color:#fff!important}
+  .btn-ghost{border:1px solid var(--line);color:var(--accent)!important}
+  .card .links a:hover{opacity:.88;transform:translateY(-1px)}
+  .btn-disabled{background:#eef1f4;color:#9aa7b2!important;cursor:default;pointer-events:none}
+
+  /* FOOTER */
+  footer{background:#15202b;color:#cdd6df;padding:46px 0;text-align:center}
+  footer h2{color:#fff;font-size:1.3rem;margin-bottom:8px}
+  footer p{color:#9fb0bf;margin-bottom:20px}
+  footer .contact{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+  footer .contact a{
+    display:inline-flex;align-items:center;gap:7px;
+    border:1px solid rgba(255,255,255,.2);padding:9px 16px;border-radius:999px;
+    font-size:.92rem;font-weight:500;transition:background .2s}
+  footer .contact a:hover{background:rgba(255,255,255,.1)}
+  footer .copy{margin-top:26px;font-size:.82rem;color:#6b7b8a}
+
+  @media (max-width:560px){
+    .hero{padding:48px 0 40px}
+    .hero h1{font-size:1.9rem}
+    section{padding:42px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Portafolio</span>
+    <h1>Octavio Andrés Cifuentes Dorado</h1>
+    <div class="role">Frontend Developer &amp; Analista Funcional TI</div>
+    <p class="lead">Desarrollo interfaces modernas y responsivas con Angular y construyo aplicaciones web a medida para resolver problemas reales de negocio. Combino el desarrollo con el análisis funcional para entender el problema antes de construir la solución.</p>
+    <div class="contact">
+      <a href="mailto:andrescifuentesdorado@gmail.com">✉️ Correo</a>
+      <a href="https://www.linkedin.com/in/octavioandréscifuentesdorado07261021" target="_blank" rel="noopener">in LinkedIn</a>
+      <a href="https://github.com/Andres0726c" target="_blank" rel="noopener">⌥ GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section class="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Sobre mí</h2>
+      <div class="bar"></div>
+    </div>
+    <p>Ingeniero de Sistemas con experiencia como desarrollador frontend en Angular y como analista funcional, actuando de puente entre el negocio y los equipos técnicos. Me gusta construir herramientas prácticas y autocontenidas: tomo una necesidad concreta y la convierto en una aplicación web que funciona. Trabajo bajo metodologías ágiles (Scrum/Kanban) y me apoyo en herramientas modernas de desarrollo para entregar con calidad y rapidez.</p>
+    <div class="skills">
+      <span>Angular</span><span>TypeScript</span><span>JavaScript</span><span>HTML5</span>
+      <span>CSS3</span><span>TailwindCSS</span><span>Angular Material</span><span>PrimeNG</span>
+      <span>React</span><span>Git</span><span>Azure DevOps</span><span>Scrum</span>
+      <span>Análisis de requerimientos</span>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Proyectos</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="grid">
+
+      <!-- LEDGE -->
+      <div class="card">
+        <span class="tag">Gestión empresarial</span>
+        <h3>Ledge</h3>
+        <p>Sistema de gestión de cartera, pedidos y ventas para empresas. Centraliza el control de pagos a proveedores y la operación comercial en una sola plataforma web.</p>
+        <div class="stack"><span>React</span><span>Vercel</span><span>PWA</span></div>
+        <div class="links">
+          <a class="btn-primary" href="https://ledge-demo.vercel.app" target="_blank" rel="noopener">Ver demo</a>
+        </div>
+      </div>
+
+      <!-- COMANDERO -->
+      <div class="card">
+        <span class="tag">Gestión de negocio</span>
+        <h3>Comandero</h3>
+        <p>Aplicación PWA para negocios de comida: registro de ventas, control de gastos y manejo de fiados, con recordatorios de cobro por WhatsApp. Pensada para uso diario en el local.</p>
+        <div class="stack"><span>TypeScript</span><span>PWA</span><span>WhatsApp</span></div>
+        <div class="links">
+          <a class="btn-ghost" href="https://github.com/Andres0726c/Comandero" target="_blank" rel="noopener">Ver código</a>
+        </div>
+      </div>
+
+      <!-- GEOFOTO / TIMESTAMP -->
+      <div class="card">
+        <span class="tag">Geolocalización</span>
+        <h3>GeoFoto</h3>
+        <p>Herramienta de geolocalización de fotografías para trabajo de campo: captura de fotos con coordenadas GPS y lectura de metadatos EXIF de imágenes existentes, con exportación a Excel y compatibilidad con ArcGIS/QGIS.</p>
+        <div class="stack"><span>Leaflet</span><span>IndexedDB</span><span>SheetJS</span></div>
+        <div class="links">
+          <a class="btn-ghost" href="https://github.com/Andres0726c/Timestamp-Camera" target="_blank" rel="noopener">Ver código</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>¿Trabajamos juntos?</h2>
+    <p>Disponible para proyectos de desarrollo frontend y aplicaciones web.</p>
+    <div class="contact">
+      <a href="mailto:andrescifuentesdorado@gmail.com">✉️ andrescifuentesdorado@gmail.com</a>
+      <a href="https://www.linkedin.com/in/octavioandréscifuentesdorado07261021" target="_blank" rel="noopener">in LinkedIn</a>
+      <a href="https://github.com/Andres0726c" target="_blank" rel="noopener">⌥ GitHub</a>
+    </div>
+    <div class="copy">© 2026 Octavio Andrés Cifuentes Dorado</div>
+  </div>
+</footer>
+
+</body>
+</html>
